@@ -1,0 +1,89 @@
+/* Premier Schools Exhibition - styles (BEM) */
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce){
+  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* Basic reset */
+:root{
+  --purple-1: #2b0f56;
+  --purple-2: #5b2b8a;
+  --accent: #f6c78d;
+  --text: #111827;
+  --soft: #f5f5f7;
+}
+*{box-sizing:border-box}
+html,body,#root{height:100%}
+body{font-family:Inter, Arial, Helvetica, sans-serif;margin:0;color:var(--text);background:white;-webkit-font-smoothing:antialiased;}
+.container{max-width:1200px;margin:0 auto;padding:0 20px}
+
+/* Skip link */
+.skip-link{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+.skip-link:focus{position:static;width:auto;height:auto;padding:8px 12px;background:#000;color:#fff;left:12px;top:12px;z-index:1000}
+
+/* Header */
+.site-header{background:linear-gradient(90deg,var(--purple-1),var(--purple-2));color:white;padding:12px 0;position:sticky;top:0;z-index:30}
+.header__inner{display:flex;align-items:center;justify-content:space-between}
+.brand{font-weight:700}
+.cta{background:white;color:var(--purple-1);padding:10px 16px;border-radius:8px;text-decoration:none}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(90deg,#16143a,#4a2b60);color:var(--accent);min-height:480px;display:flex;align-items:center}
+.hero__slides{display:flex;position:relative;width:100%}
+.hero__slide{min-width:100%;opacity:0;transform:scale(0.98);transition:opacity .4s ease, transform .5s ease;display:flex;align-items:center;padding:40px}
+.hero__slide--visible{opacity:1;transform:scale(1)}
+.hero__slide img{max-width:40%;height:auto;border-radius:24px;box-shadow:0 8px 30px rgba(0,0,0,.4);margin-right:40px}
+.hero__content{max-width:520px}
+.hero__content h1{font-size:40px;margin:0 0 8px;color:var(--accent)}
+.hero__content p{margin:0 0 20px;color:#ffe6c9}
+.button{display:inline-block;padding:12px 18px;border-radius:30px;background:#f2d2a1;color:#2b0f56;text-decoration:none;font-weight:600}
+
+/* Controls and dots */
+.hero__controls{position:absolute;left:20px;bottom:18px;display:flex;gap:8px}
+.ctrl{background:rgba(255,255,255,0.12);color:white;border:0;padding:8px 12px;border-radius:6px;cursor:pointer}
+.hero__dots{position:absolute;right:20px;bottom:18px;display:flex;gap:6px}
+.dot{width:12px;height:12px;border-radius:50%;border:2px solid rgba(255,255,255,0.3);background:transparent;cursor:pointer}
+.dot--active{background:white}
+
+/* Logos sling */
+.logos{padding:32px 0;background:white}
+.logos__track{display:flex;gap:24px;align-items:center;overflow:hidden;white-space:nowrap;padding:10px 0;animation:marquee 16s linear infinite}
+.logos__item{flex:0 0 auto;width:160px;height:64px;display:flex;align-items:center;justify-content:center;border-radius:6px;padding:8px;box-shadow:0 2px 6px rgba(0,0,0,.06);background:#fff}
+.logos__item img{max-width:100%;max-height:56px;object-fit:contain}
+@keyframes marquee{
+  0%{transform:translateX(0)}
+  100%{transform:translateX(-50%)}
+}
+
+/* Cards grid */
+.choose{padding:48px 0;text-align:center}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:24px}
+.card{background:linear-gradient(180deg,#fff,#fff);border-radius:12px;overflow:hidden;box-shadow:0 8px 20px rgba(16,24,40,.06);text-align:left}
+.card__media img{width:100%;height:190px;object-fit:cover;display:block}
+.card__body{padding:16px}
+.card__title{margin:0 0 8px;font-size:18px}
+.card__desc{margin:0;color:#6b7280}
+
+/* Exhibition */
+.exhibition{padding:48px 0;background:linear-gradient(180deg,#4d2a6b,#2a123e);color:white;text-align:center}
+.exhibition__row{display:flex;gap:20px;justify-content:center;padding:20px;flex-wrap:wrap}
+.exhibition__card{background:rgba(255,255,255,0.08);padding:20px;border-radius:12px;width:220px;text-align:left}
+
+/* Footer */
+.site-footer{background:linear-gradient(180deg,#3a1b4a,#1a0b28);color:#f5f5f7;padding:36px 0}
+.footer__inner{display:flex;justify-content:space-between;align-items:center}
+
+/* Visually hidden */
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* Responsive */
+@media (max-width:900px){
+  .hero__slide img{display:none}
+  .cards{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:600px){
+  .cards{grid-template-columns:1fr}
+  .logos__track{animation-duration:28s}
+  .hero{min-height:420px}
+  .header__inner{padding:0 12px}
+}

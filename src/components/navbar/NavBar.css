@@ -1,0 +1,196 @@
+:root{
+  --maxw: 1280px;
+
+  --ink: #0f1630;
+  --purple-1: #121235;
+  --purple-2: #4e2659;
+
+  /* CTA */
+  --btn-grad: linear-gradient(135deg,#3a1f60,#6b2f9b);
+  --chip-top: #4a2a6e;  /* label chip color on white navbar */
+}
+
+/* ========== NAV ========== */
+.nav{
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  transition: background .30s ease, box-shadow .25s ease, height .25s ease;
+  will-change: background, box-shadow, height;
+  /* subtle shadow only on top bar */
+  box-shadow: 0 4px 12px rgba(0,0,0,.06);
+}
+.nav__inner{
+  max-width: var(--maxw);
+  margin-inline: auto;
+  /* respect notches on iOS */
+  padding-inline: max(16px, env(safe-area-inset-left));
+  padding-right: max(16px, env(safe-area-inset-right));
+  height: clamp(60px, 8vw, 80px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Brand / actions wrappers */
+.nav__brand{ display:flex; align-items:center; min-width: 0; }
+.nav__actions{ display:flex; align-items:center; gap: 10px; }
+
+/* Logo base */
+.nav__logo{
+  height: 44px;
+  width: auto;
+  display: block;
+  transition:
+    height .28s ease,
+    transform .28s ease,
+    background .28s ease,
+    padding .28s ease,
+    border-radius .28s ease,
+    box-shadow .28s ease;
+}
+
+/* ------ top (white) ------ */
+.nav--top{
+  background: #fff;
+  color: var(--ink);
+}
+.nav--top .nav__logo{
+  /* popup logo scales with viewport but capped */
+  height: clamp(72px, 12vw, 104px);
+  transform: translateY(10px);
+  background: #fff;
+  padding: 10px;
+  border-radius: 14px;
+  box-shadow: 0 10px 24px rgba(0,0,0,.15);
+}
+
+/* ------ scrolled (purple) ------ */
+.nav--scrolled{
+  background: linear-gradient(90deg,var(--purple-1),var(--purple-2));
+  color: #fff;
+  box-shadow: none;
+}
+.nav--scrolled .nav__logo{
+  height: clamp(40px, 5.5vw, 44px);
+  transform: translateY(0);
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* ========== SPLIT BUTTON (icon + label chip) ========== */
+.btn-split{
+  --h: clamp(36px, 6vw, 44px);   
+  --r: 12px;                     
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  border: none;                
+  background: transparent;
+  border-radius: var(--r);
+  cursor: pointer;
+  font-weight: 800;
+  transition: box-shadow .2s ease, transform .12s ease;
+}
+.btn-split:hover{
+  box-shadow: 0 6px 16px rgba(0,0,0,.18);
+  transform: translateY(-1px);
+}
+
+/* icon block */
+.btn-split__icon{
+  width: var(--h);
+  height: var(--h);
+  flex: 0 0 var(--h);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--btn-grad);
+  color: #fff;
+  border-top-left-radius: var(--r);
+  border-bottom-left-radius: var(--r);
+  line-height: 1;
+  font-size: clamp(13px, 2.6vw, 16px);
+}
+
+/* label chip */
+.btn-split__text{
+  height: var(--h);
+  display: inline-flex;
+  align-items: center;
+  padding: 0 clamp(10px, 2.8vw, 16px);
+  white-space: nowrap;
+  line-height: 1;
+  border-top-right-radius: var(--r);
+  border-bottom-right-radius: var(--r);
+  font-size: clamp(12px, 2.6vw, 14px);
+  letter-spacing: .2px;
+  font-weight: 800;
+}
+
+/* chip color by navbar state */
+.nav--top .btn-split__text{
+  background: var(--chip-top);
+  color: #fff;
+}
+.nav--scrolled .btn-split__text{
+  background: #fff;
+  color: #4a2a6e;
+}
+
+/* ========== BREAKPOINT TUNING ========== */
+
+/* Tablet-ish: relax popup and height slightly */
+@media (max-width: 1024px){
+  .nav__inner{ height: clamp(60px, 7.2vw, 74px); }
+  .nav--top .nav__logo{ height: clamp(64px, 11vw, 92px); transform: translateY(8px); }
+}
+
+/* Narrow tablets / big phones */
+@media (max-width: 820px){
+  .nav__inner{ height: clamp(58px, 7vw, 70px); }
+  .nav--top .nav__logo{ height: clamp(58px, 10vw, 82px); transform: translateY(6px); }
+}
+
+/* Phones */
+@media (max-width: 560px){
+  .nav__inner{ height: clamp(56px, 10vw, 64px); }
+  /* keep popup but smaller so it doesn’t overlap hero content */
+  .nav--top .nav__logo{
+    height: clamp(52px, 12vw, 72px);
+    transform: translateY(4px);
+    padding: 8px;
+    border-radius: 12px;
+    box-shadow: 0 8px 18px rgba(0,0,0,.14);
+  }
+  .btn-split{ --r: 10px; }
+}
+
+/* Very small phones: disable popup effect entirely for safety,
+   and compact the CTA (hide the icon, keep readable label). */
+@media (max-width: 360px){
+  .nav--top .nav__logo{
+    height: 54px;
+    transform: translateY(0);
+    padding: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+  }
+
+  /* compact CTA: text-only pill */
+  .btn-split{ --h: 36px; }
+  .btn-split__icon{ display: none; }
+  .btn-split__text{
+    border-radius: var(--r);
+    padding-inline: 14px;
+    font-size: 12px;
+  }
+}
+
+/* Accessibility: reduce motion */
+@media (prefers-reduced-motion: reduce){
+  .nav, .nav__logo, .btn-split{ transition: none !important; }
+}

@@ -1,0 +1,188 @@
+:root {
+  /* Color tokens */
+  --exh-bg-start: #3b1c74;
+  --exh-bg-end: #0b1541;
+  --exh-card-1: #f2e6ff;
+  --exh-card-2: #f7efff;
+  --exh-card-border: #ccb5ff;
+  --exh-ink: #191733;
+  --exh-ink-soft: #4b4570;
+  --exh-icon: #a78bfa;
+}
+
+body {
+  background: #fff;
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+}
+
+/* =============================
+   WRAPPER + BACKGROUND
+   ============================= */
+.exh-wrap {
+  color: #fff;
+}
+
+.exh-bg {
+  position: relative;
+  overflow: hidden;
+  padding: 72px 16px 150px;
+  border-radius: 0;
+  background:
+    radial-gradient(1100px 420px at 25% -10%, rgba(255, 255, 255, 0.08), transparent 60%),
+    linear-gradient(180deg, var(--exh-bg-start) 0%, var(--exh-bg-end) 100%);
+}
+
+/* bottom curve cut */
+.exh-curve {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 280px;
+  line-height: 0;
+  z-index: 1;
+}
+.exh-curve svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.exh-curve path {
+  fill: #fff;
+}
+
+/* content must float above curve */
+.exh-title,
+.exh-region,
+.exh-controls {
+  position: relative;
+  z-index: 2;
+}
+.exh-title {
+  margin: 0 0 28px;
+  text-align: center;
+  font-weight: 700; 
+  font-size: clamp(1.5rem, 1rem + 2vw, 2.2rem);
+  letter-spacing: 0.2px;
+  line-height: 1.3;
+}
+
+.exh-region {
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 12px;
+}
+.exh-viewport {
+  overflow: hidden;
+  border-radius: 22px;
+}
+
+/* =============================
+   SLIDER
+   ============================= */
+.exh-track {
+  display: flex;
+  will-change: transform;
+  transition: transform 0.45s ease;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.exh-slide {
+  flex: 0 0 calc(100% / 4);
+  padding: 18px;
+}
+@media (max-width: 1280px) {
+  .exh-slide {
+    flex-basis: calc(100% / 3);
+  }
+}
+@media (max-width: 960px) {
+  .exh-slide {
+    flex-basis: calc(100% / 2);
+  }
+}
+@media (max-width: 640px) {
+  .exh-slide {
+    flex-basis: 100%;
+  }
+}
+
+/* =============================
+   CARDS
+   ============================= */
+.exh-card {
+  height: 100%;
+  min-height: 220px;
+  background: linear-gradient(180deg, var(--exh-card-1), var(--exh-card-2));
+  border: 1.6px solid var(--exh-card-border);
+  border-radius: 22px;
+  color: var(--exh-ink);
+  padding: 28px 24px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.exh-icon svg {
+  width: 40px;
+  height: 40px;
+  color: var(--exh-icon);
+}
+.exh-card-title {
+  margin: 0;
+  font-weight: 800;
+  font-size: 1.18rem;
+}
+.exh-card-desc {
+  margin: 0;
+  color: var(--exh-ink-soft);
+  line-height: 1.5;
+}
+
+/* =============================
+   CONTROLS
+   ============================= */
+.exh-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  margin-top: 24px;
+}
+.exh-nav {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  color: var(--exh-bg-start);
+  border: 2px solid #fff;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.exh-nav:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 16px 28px rgba(0, 0, 0, 0.22);
+}
+.exh-nav svg {
+  width: 22px;
+  height: 22px;
+}
+.exh-dots,
+.exh-dot {
+  display: none !important;
+}
+
+/* =============================
+   MOTION (ACCESSIBILITY)
+   ============================= */
+@media (prefers-reduced-motion: reduce) {
+  .exh-track {
+    transition: none;
+  }
+}
